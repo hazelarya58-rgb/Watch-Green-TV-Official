@@ -1,0 +1,18 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/.netlify/functions/youtube", "destination": "/api/youtube" },
+    { "source": "/.netlify/functions/chat", "destination": "/api/chat" }
+  ],
+  "redirects": [
+    { "source": "/dramas/haweli-number-13", "destination": "/dramas/haveli-number-13/", "permanent": true },
+    { "source": "/dramas/haweli-number-13/", "destination": "/dramas/haveli-number-13/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" } ] },
+    { "source": "/videos/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=2592000" } ] },
+    { "source": "/images/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=2592000" } ] }
+  ]
+}
